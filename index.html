@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2b8db365dee5acff8cb0e288cad33d35 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>08/07/2026</span>
+                <span style="font-weight: bold;">10</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahuas</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Náhuatl</span>
+                <span style="font-weight: bold;">2</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Yoreme-Mayo</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Zapotecos</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Chinanteco</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Triquis</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            <div style='color: #666; font-size: 10px; text-align: center;'>... y 2 más</div>
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 08/07/2026 a 08/07/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        10
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_2b8db365dee5acff8cb0e288cad33d35" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2b8db365dee5acff8cb0e288cad33d35 = L.map(
+                "map_2b8db365dee5acff8cb0e288cad33d35",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_1df7b89bab714f82a1b6aa343d433871 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1df7b89bab714f82a1b6aa343d433871.addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+        
+    
+            var feature_group_25a7aff38164f5958625b1f2364dac02 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_25a7aff38164f5958625b1f2364dac02.addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+        
+    
+            var feature_group_53322ba5c30676fd66f7cd08d8b54c7a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_451b572e8cce8197fcf0d9603acd24e2 = L.circleMarker(
+                [19.313889, -98.1925],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_53322ba5c30676fd66f7cd08d8b54c7a);
+        
+    
+        var popup_fa20eeb99f43aee61e56bb332dfec60c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8ce4c71ab7df3a0858d28c11403218d7 = $(`<div id="html_8ce4c71ab7df3a0858d28c11403218d7" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Desalojan granaderos a defensores de campos deportivos de Ixcotla; detienen al presidente de comunidad</strong><br>                 <small><strong>📌Lugar:</strong> Santa Ana Chiautempan, Tlaxcala</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 08/07/2026</small><br>                 <p style="font-size:11px;">                     Al tratar de impedir el inicio de obras del llamado Proyecto Integral de Salud de Chiautempan                 </p>                 <a href='https://www.lajornadadeoriente.com.mx/tlaxcala/desalojan-granaderos-a-defensores-de-campos-deportivos-de-ixcotla-detienen-al-presidente-de-comunidad/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_fa20eeb99f43aee61e56bb332dfec60c.setContent(html_8ce4c71ab7df3a0858d28c11403218d7);
+            
+        
+
+        circle_marker_451b572e8cce8197fcf0d9603acd24e2.bindPopup(popup_fa20eeb99f43aee61e56bb332dfec60c)
+        ;
+
+        
+    
+    
+            circle_marker_451b572e8cce8197fcf0d9603acd24e2.bindTooltip(
+                `<div>
+                     Nahuas - Desalojan granaderos a defensores de campos deportivos de Ixcotla; detienen al presidente de comunidad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24a7c1667bef4e3084669c76dc58cbe5 = L.circleMarker(
+                [19.7570859, -97.4189323],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_53322ba5c30676fd66f7cd08d8b54c7a);
+        
+    
+        var popup_b2cb764b86d66b5450c21cb4095d9dd5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_101a847573b3a5a777eeafb62521b241 = $(`<div id="html_101a847573b3a5a777eeafb62521b241" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Las organizaciones y comunidades que integramos el Consejo Tiyat Tlali de la Sierra Norte de Puebla</strong><br>                 <small><strong>📌Lugar:</strong> Chignautla, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Náhuatl</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 08/07/2026</small><br>                 <p style="font-size:11px;">                     AL GOBERNADOR DEL ESTADO DE PUEBLA                 </p>                 <a href='https://www.facebook.com/share/p/1K3mB3jwpn/?mibextid=wwXIfr' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_b2cb764b86d66b5450c21cb4095d9dd5.setContent(html_101a847573b3a5a777eeafb62521b241);
+            
+        
+
+        circle_marker_24a7c1667bef4e3084669c76dc58cbe5.bindPopup(popup_b2cb764b86d66b5450c21cb4095d9dd5)
+        ;
+
+        
+    
+    
+            circle_marker_24a7c1667bef4e3084669c76dc58cbe5.bindTooltip(
+                `<div>
+                     Náhuatl - Las organizaciones y comunidades que integramos el Consejo Tiyat Tlali de la Sierra Norte de Puebla
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_53322ba5c30676fd66f7cd08d8b54c7a.addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+        
+    
+            var feature_group_a998e1a3dc8f7921278f1b0e2e8051cd = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_83af99212508f9ff5e2b12e43181d7bc = L.circleMarker(
+                [17.208558, -98.0383524],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a998e1a3dc8f7921278f1b0e2e8051cd);
+        
+    
+        var popup_e682e5b5cdfca30dc35e96d6a6ddab02 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6b5fc58d7084356d80e6b4453f289442 = $(`<div id="html_6b5fc58d7084356d80e6b4453f289442" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>A 19 años de la desaparición de Daniela y Virginia, el MULT marcha en Oaxaca</strong><br>                 <small><strong>📌Lugar:</strong> Santiago Juxtlahuaca, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Triquis</small><br>                 <small><strong>🌍Tipo:</strong> Personas indígenas desaparecidas</small><br>                 <small><strong>📅Fecha:</strong> 08/07/2026</small><br>                 <p style="font-size:11px;">                     Con una marcha desde la Fuente de las Ocho Regiones hasta el Zócalo de la capital de Oaxaca                 </p>                 <a href='https://pagina3.mx/desaparicion-daniela-virginia-ortiz-mult-feminicidios-triqui/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_e682e5b5cdfca30dc35e96d6a6ddab02.setContent(html_6b5fc58d7084356d80e6b4453f289442);
+            
+        
+
+        circle_marker_83af99212508f9ff5e2b12e43181d7bc.bindPopup(popup_e682e5b5cdfca30dc35e96d6a6ddab02)
+        ;
+
+        
+    
+    
+            circle_marker_83af99212508f9ff5e2b12e43181d7bc.bindTooltip(
+                `<div>
+                     Triquis - A 19 años de la desaparición de Daniela y Virginia, el MULT marcha en Oaxaca
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_a998e1a3dc8f7921278f1b0e2e8051cd.addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+        
+    
+            var feature_group_5d04d345ed4d56cbeee18dc23af99600 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_c8e5f1a4ffe9b605a51988e22b80d18f = L.circleMarker(
+                [17.8738154, -100.8115232],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_5d04d345ed4d56cbeee18dc23af99600);
+        
+    
+        var popup_052684a555f3dca13f148f1dba94c177 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0d13d37a001e927029a2091ae00c0800 = $(`<div id="html_0d13d37a001e927029a2091ae00c0800" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Pobladores de la Sierra de Guerrero denuncian ataque de La Familia Michoacana con drones</strong><br>                 <small><strong>📌Lugar:</strong> Guajes de Ayala, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Náhuatl</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 08/07/2026</small><br>                 <p style="font-size:11px;">                     Pobladores denunciaron que desde las seis de la mañana                 </p>                 <a href='https://www.jornada.com.mx/noticia/2026/07/08/estados/pobladores-de-la-sierra-de-guerrero-denuncian-ataque-de-la-familia-michoacana-con-drones?fbclid=IwY2xjawS7wL5leHRuA2FlbQIxMABicmlkETFkMmtNbjN2bTZVb3g2Q1FYc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHn7jk-YIyOOxldVYb8cLUzvRzX64U7jshnY4kd25ciz4i6aORhbMQrKOBkO__aem_ZxEPyA0VvSVo8QhoSwNS0Q' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_052684a555f3dca13f148f1dba94c177.setContent(html_0d13d37a001e927029a2091ae00c0800);
+            
+        
+
+        circle_marker_c8e5f1a4ffe9b605a51988e22b80d18f.bindPopup(popup_052684a555f3dca13f148f1dba94c177)
+        ;
+
+        
+    
+    
+            circle_marker_c8e5f1a4ffe9b605a51988e22b80d18f.bindTooltip(
+                `<div>
+                     Náhuatl - Pobladores de la Sierra de Guerrero denuncian ataque de La Familia Michoacana con drones
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_5d04d345ed4d56cbeee18dc23af99600.addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+        
+    
+            var feature_group_09de5dad7ed6b4a103fc254092082f88 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_fea111618f6b3a19350cc8f059155ce4 = L.circleMarker(
+                [17.8166423, -96.6386344],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_09de5dad7ed6b4a103fc254092082f88);
+        
+    
+        var popup_b85bf4613b1c187bc0e6f4e6d03d73d1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4424f74c95dc6cc397f154a0150b5883 = $(`<div id="html_4424f74c95dc6cc397f154a0150b5883" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Piden solucionar bloqueo que impide el libre tránsito a San Pedro Sochiápam</strong><br>                 <small><strong>📌Lugar:</strong> San Pedro Sochiápam, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Chinanteco</small><br>                 <small><strong>🌍Tipo:</strong> Político</small><br>                 <small><strong>📅Fecha:</strong> 08/07/2026</small><br>                 <p style="font-size:11px;">                     Pobladores de la agencia municipal de Santiago Quetzalapa denuncian que les impide realizar actividades                 </p>                 <a href='https://www.diariomarca.com.mx/2026/07/piden-solucionar-bloqueo-que-impide-el-libre-transito-a-san-pedro-sochiapam/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_b85bf4613b1c187bc0e6f4e6d03d73d1.setContent(html_4424f74c95dc6cc397f154a0150b5883);
+            
+        
+
+        circle_marker_fea111618f6b3a19350cc8f059155ce4.bindPopup(popup_b85bf4613b1c187bc0e6f4e6d03d73d1)
+        ;
+
+        
+    
+    
+            circle_marker_fea111618f6b3a19350cc8f059155ce4.bindTooltip(
+                `<div>
+                     Chinanteco - Piden solucionar bloqueo que impide el libre tránsito a San Pedro Sochiápam
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b2c2abac94cf3e22cd71207e851af303 = L.circleMarker(
+                [18.203333, -98.048611],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_09de5dad7ed6b4a103fc254092082f88);
+        
+    
+        var popup_a89dc5be6b4e78f7791839953bc606c9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7f7807744dea64a3815965edf73505e7 = $(`<div id="html_7f7807744dea64a3815965edf73505e7" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Exigen regidores de Acatlán al Congreso de Puebla agilizar revocación de mandato de la alcaldesa</strong><br>                 <small><strong>📌Lugar:</strong> Acatlán de Osorio, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Mixtecos</small><br>                 <small><strong>🌍Tipo:</strong> Político</small><br>                 <small><strong>📅Fecha:</strong> 08/07/2026</small><br>                 <p style="font-size:11px;">                     Por crisis de gobernabilidad, desvíos y acusaciones que ligan al Cabildo con el crimen organizado                 </p>                 <a href='https://www.comunicatedigital.com/exigen-regidores-de-acatlan-al-congreso-de-puebla-agilizar-revocacion-de-mandato-de-la-alcaldesa/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_a89dc5be6b4e78f7791839953bc606c9.setContent(html_7f7807744dea64a3815965edf73505e7);
+            
+        
+
+        circle_marker_b2c2abac94cf3e22cd71207e851af303.bindPopup(popup_a89dc5be6b4e78f7791839953bc606c9)
+        ;
+
+        
+    
+    
+            circle_marker_b2c2abac94cf3e22cd71207e851af303.bindTooltip(
+                `<div>
+                     Mixtecos - Exigen regidores de Acatlán al Congreso de Puebla agilizar revocación de mandato de la alcaldesa
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_09de5dad7ed6b4a103fc254092082f88.addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+        
+    
+            var feature_group_c4466aa844a26244f243953909eb5b43 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_05d8acaf698f02ad9c1b36f53ec3fc46 = L.circleMarker(
+                [19.5507963, -97.6707034],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c4466aa844a26244f243953909eb5b43);
+        
+    
+        var popup_babeb7f3654ecac667a43c91aa839676 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e6da42a176c61b8b0574e09048ad8491 = $(`<div id="html_e6da42a176c61b8b0574e09048ad8491" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>El Movimiento en Defensa del Agua, la Tierra y la Vida de San José Chiapa y pueblos circunvecinos</strong><br>                 <small><strong>📌Lugar:</strong> Ocotepec, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 08/07/2026</small><br>                 <p style="font-size:11px;">                     El Movimiento en Defensa del Agua, la Tierra y la Vida de San José Chiapa                 </p>                 <a href='https://www.facebook.com/photo/?fbid=122119509081124607&set=a.122094245409124607' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_babeb7f3654ecac667a43c91aa839676.setContent(html_e6da42a176c61b8b0574e09048ad8491);
+            
+        
+
+        circle_marker_05d8acaf698f02ad9c1b36f53ec3fc46.bindPopup(popup_babeb7f3654ecac667a43c91aa839676)
+        ;
+
+        
+    
+    
+            circle_marker_05d8acaf698f02ad9c1b36f53ec3fc46.bindTooltip(
+                `<div>
+                     Nahuas - El Movimiento en Defensa del Agua, la Tierra y la Vida de San José Chiapa y pueblos circunvecinos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bbe90ed6be1ea63120ace12bcd5be4e6 = L.circleMarker(
+                [25.601363, -109.054311],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c4466aa844a26244f243953909eb5b43);
+        
+    
+        var popup_3c72879e8c4f4a2e47da1bebe75ddebc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_302e8053dd7dc85df7582660d88b162d = $(`<div id="html_302e8053dd7dc85df7582660d88b162d" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Aumentan protestas de mayos contra planta de amoníaco</strong><br>                 <small><strong>📌Lugar:</strong> Topolobampo, Sinaloa</small><br>                 <small><strong>👥Pueblo:</strong> Yoreme-Mayo</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 08/07/2026</small><br>                 <p style="font-size:11px;">                     Indígenas mayos de Etchojoa, Huatabampo y Álamos participaron en una marcha                 </p>                 <a href='https://diariodelyaqui.mx/sonora/aumentan-protestas-de-mayos-contra-planta-de-amoniaco/138220' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_3c72879e8c4f4a2e47da1bebe75ddebc.setContent(html_302e8053dd7dc85df7582660d88b162d);
+            
+        
+
+        circle_marker_bbe90ed6be1ea63120ace12bcd5be4e6.bindPopup(popup_3c72879e8c4f4a2e47da1bebe75ddebc)
+        ;
+
+        
+    
+    
+            circle_marker_bbe90ed6be1ea63120ace12bcd5be4e6.bindTooltip(
+                `<div>
+                     Yoreme-Mayo - Aumentan protestas de mayos contra planta de amoníaco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_c4466aa844a26244f243953909eb5b43.addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+        
+    
+            var feature_group_df35e2bdfef8000cca500a2aa5d0e14d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_c0799702be5e4473a19527fb6d82f476 = L.circleMarker(
+                [16.8511394, -95.2120389],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_df35e2bdfef8000cca500a2aa5d0e14d);
+        
+    
+        var popup_6e39d9f27443c05dc86bb0eb7162ca40 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9b745b509323e7a52562deb6a34b0ada = $(`<div id="html_9b745b509323e7a52562deb6a34b0ada" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Alerta: reportan enfrentamiento entre Santo Domingo Petapa y San Juan Mazatlán Mixe; urgen intervención de gobierno estatal y federal</strong><br>                 <small><strong>📌Lugar:</strong> Santo Domingo Petapa, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Zapotecos</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 08/07/2026</small><br>                 <p style="font-size:11px;">                     Habitantes de los municipios de San Juan Mazatlán Mixe y Santo Domingo Petapa mantienen un enfrentamiento                 </p>                 <a href='https://www.primeralinea.mx/2026/07/06/alerta-reportan-enfrentamiento-entre-santo-domingo-petapa-y-san-juan-mazatlan-mixe-urgen-intervencion-de-gobierno-estatal-y-federal/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_6e39d9f27443c05dc86bb0eb7162ca40.setContent(html_9b745b509323e7a52562deb6a34b0ada);
+            
+        
+
+        circle_marker_c0799702be5e4473a19527fb6d82f476.bindPopup(popup_6e39d9f27443c05dc86bb0eb7162ca40)
+        ;
+
+        
+    
+    
+            circle_marker_c0799702be5e4473a19527fb6d82f476.bindTooltip(
+                `<div>
+                     Zapotecos - Alerta: reportan enfrentamiento entre Santo Domingo Petapa y San Juan Mazatlán Mixe; urgen intervención de gobierno estatal y federal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_df35e2bdfef8000cca500a2aa5d0e14d.addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+        
+    
+            var feature_group_da70a372cabd135f2230117130b43426 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_da70a372cabd135f2230117130b43426.addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+        
+    
+            var feature_group_68cf63ccf3dee39396cc3d888d783a69 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_ea62ce66ea866a563bdd618669aceace = L.circleMarker(
+                [26.4282858, -107.2657023],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_68cf63ccf3dee39396cc3d888d783a69);
+        
+    
+        var popup_ade8d668942fb79cc0ad1bb317f33ce4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8500283b2752590db302ca2415008628 = $(`<div id="html_8500283b2752590db302ca2415008628" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Violencia en la Sierra Tarahumara desplaza a 79 personas de Baborigame: CEDH</strong><br>                 <small><strong>📌Lugar:</strong> Baborigame, Chihuahua</small><br>                 <small><strong>👥Pueblo:</strong> Rarámuri</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 08/07/2026</small><br>                 <p style="font-size:11px;">                     La violencia en la Sierra Tarahumara continúa provocando el desplazamiento forzado de familias                 </p>                 <a href='https://laraizdechihuahua.com/violencia-en-la-sierra-tarahumara-desplaza-a-79-personas-de-baborigame-cedh/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_ade8d668942fb79cc0ad1bb317f33ce4.setContent(html_8500283b2752590db302ca2415008628);
+            
+        
+
+        circle_marker_ea62ce66ea866a563bdd618669aceace.bindPopup(popup_ade8d668942fb79cc0ad1bb317f33ce4)
+        ;
+
+        
+    
+    
+            circle_marker_ea62ce66ea866a563bdd618669aceace.bindTooltip(
+                `<div>
+                     Rarámuri - Violencia en la Sierra Tarahumara desplaza a 79 personas de Baborigame: CEDH
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_68cf63ccf3dee39396cc3d888d783a69.addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+        
+    
+            var layer_control_1b98640d50f5f278521c34f48676c705_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_1df7b89bab714f82a1b6aa343d433871,
+                },
+                overlays :  {
+                    "Electoral" : feature_group_25a7aff38164f5958625b1f2364dac02,
+                    "Social" : feature_group_53322ba5c30676fd66f7cd08d8b54c7a,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_a998e1a3dc8f7921278f1b0e2e8051cd,
+                    "Crimen organizado" : feature_group_5d04d345ed4d56cbeee18dc23af99600,
+                    "Pol\u00edtico" : feature_group_09de5dad7ed6b4a103fc254092082f88,
+                    "Medioambiental" : feature_group_c4466aa844a26244f243953909eb5b43,
+                    "Agrario" : feature_group_df35e2bdfef8000cca500a2aa5d0e14d,
+                    "Religioso" : feature_group_da70a372cabd135f2230117130b43426,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_68cf63ccf3dee39396cc3d888d783a69,
+                },
+            };
+            let layer_control_1b98640d50f5f278521c34f48676c705 = L.control.layers(
+                layer_control_1b98640d50f5f278521c34f48676c705_layers.base_layers,
+                layer_control_1b98640d50f5f278521c34f48676c705_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_2b8db365dee5acff8cb0e288cad33d35);
+
+        
+    
+            map_2b8db365dee5acff8cb0e288cad33d35.fitBounds(
+                [[19.313889, -98.1925], [19.5507963, -97.6707034], [19.7570859, -97.4189323], [25.601363, -109.054311], [16.8511394, -95.2120389], [17.8166423, -96.6386344], [17.208558, -98.0383524], [26.4282858, -107.2657023], [18.203333, -98.048611], [17.8738154, -100.8115232]],
+                {}
+            );
+        
+</script>
+</html>
